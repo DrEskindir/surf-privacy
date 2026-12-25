@@ -1,6 +1,6 @@
 # Privacy Policy for Surf
 
-Last updated: December 25, 2026
+Last updated: December 26, 2026
 
 Surf is a client-side link-preview browser extension. Your browsing activity and preferences stay in your browser. Surf has no developer server, analytics, or telemetry.
 
