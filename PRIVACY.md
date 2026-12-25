@@ -25,10 +25,10 @@ This processing happens only in your browser, is used solely to provide the prev
 
 Surf only performs network requests on your behalf to show a link preview or image control you triggered:
 
-- **Hovered destination URLs**: When you hover an eligible link, Surf fetches that destination HTTPS URL as static HTML first. When static HTML is insufficient for a heavier JavaScript page and permissions are granted, Surf may briefly open and close an inactive background tab to capture a sanitized rendered snapshot.
+- **Hovered destination URLs**: When you hover an eligible link, Surf fetches that destination HTTPS URL as static HTML first (without sending cookies on cross-origin static fetches). When static HTML is insufficient for a heavier JavaScript page and permissions are granted, Surf may briefly open and close an inactive background tab to capture a sanitized rendered snapshot. That temporary tab loads using your normal browser session (including cookies and Firefox containers) and runs destination scripts solely to produce the snapshot. Surf skips rendered-tab fallback for obvious account-action URLs such as logout, sign-out, unsubscribe, or account-deletion links. Temporary capture tabs are not used for Radiopaedia or YouTube.
 - **Page-referenced resources**: When a preview is displayed, your browser may request the stylesheets, images, fonts, or media referenced by that page directly from the hosts named in the page markup. These are ordinary browser requests made directly to those hosts, not through any developer service.
 - **YouTube metadata**: If you hover a YouTube link, Surf may request public video metadata from YouTube's oEmbed endpoint to provide a fallback preview. YouTube receives that request.
-- **Support links**: Surf's optional support controls open Ko-fi or Telebirr only when you choose them. Those third-party sites handle their own data under their own privacy policies.
+- **Support links**: Surf's optional support controls open Ko-fi only when you choose it, and the Telebirr control displays a bundled local QR image inside the extension popup without contacting Telebirr from Surf. Third-party sites you choose to visit or pay through handle their own data under their own privacy policies.
 
 No hovered URLs, page contents, or settings are ever transmitted to any analytics service, third-party aggregator, or the extension author.
 
@@ -37,7 +37,7 @@ No hovered URLs, page contents, or settings are ever transmitted to any analytic
 Surf uses Chrome/Firefox extension storage strictly to persist your own preferences:
 
 - **`storage.sync`**: UI preferences (enabled state, size, delays, Hover/Shift mode, theme, per-site preferences, custom site hostnames, keyboard shortcuts, and image-column width). If browser sync is enabled, your browser vendor (Chrome Sync or Firefox Sync) may sync these preferences through your browser account; the Surf developer does not receive them.
-- **`storage.local`** & **`storage.session`**: The All-sites preview switch (`generalSiteAccessEnabled`), one-time UI tip dismissal (`shiftNoticeDismissed`), in-flight custom site setup state (`pendingCustomSite`), pending All-sites permission completion state (`pendingGeneralSiteAccess`), and orphan temporary capture tab IDs cleaned up on browser startup/tab close.
+- **`storage.local`** & **`storage.session`**: The All-sites preview switch (`generalSiteAccessEnabled`), in-flight custom site setup state (`pendingCustomSite`), pending All-sites permission completion state (`pendingGeneralSiteAccess`), migration compatibility flag (`shiftNoticeDismissed`), and orphan temporary capture tab IDs cleaned up on startup/tab close. Extension-origin `localStorage` also holds temporary pending-setup fallback flags (`surf-pending-all-sites-activation`, `surf-pending-custom-site`) during browser permission prompts.
 - **In-memory cache**: Fetched preview cards are cached transiently in the active tab's memory and cleared when navigating away or closing the tab.
 
 ## Limited Use disclosure
