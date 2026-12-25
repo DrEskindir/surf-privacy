@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for Surf, a client-side link-preview browser extension.">
+  <title>Privacy Policy for Surf</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f9fb;
+      --panel: #ffffff;
+      --text: #173042;
+      --muted: #4b6576;
+      --border: #d9e5ec;
+      --accent: #16758a;
+      --code-bg: #eef4f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1820;
+        --panel: #13232e;
+        --text: #e6f0f5;
+        --muted: #a7bcc9;
+        --border: #27404f;
+        --accent: #61c8d8;
+        --code-bg: #1c303c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 2.25rem 2.5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 40, 55, 0.06);
+    }
+    h1 { margin-top: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; line-height: 1.3; color: var(--accent); }
+    p, li { color: var(--text); }
+    strong { color: var(--text); }
+    code { padding: 0.12em 0.35em; border-radius: 4px; background: var(--code-bg); font-size: 0.92em; }
+    a { color: var(--accent); }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.75rem 2rem; }
+      main { padding: 1.25rem 1.25rem 1.5rem; border-radius: 10px; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+<h1>Privacy Policy for Surf</h1>
+<p>Last updated: December 24, 2026</p>
+<p>Surf is a client-side link-preview browser extension. Your browsing activity and preferences stay in your browser.</p>
+<h2>Data collection and telemetry</h2>
+<p>Surf collects <strong>no personal data, analytics, usage metrics, crash reports, or browsing history</strong>, and it does not sell or share user data. Surf operates without any developer-controlled backend, advertising network, or tracking server.</p>
+<h2>Browsing activity and website content handled on your device</h2>
+<p>To provide previews, Surf handles the following data locally in your browser:</p>
+<ul>
+<li><strong>Hovered link URLs</strong> and information about the page you are hovering on, so Surf can recognize an eligible link and show its destination.</li>
+<li><strong>Destination page content</strong> — HTML, styles, images, and text — fetched and processed to build a preview card.</li>
+<li><strong>The active tab URL</strong> when you open the Surf settings popup, so the <strong>This site</strong> control can reflect and toggle the current site.</li>
+<li><strong>Open HTTPS tab URLs</strong> when you grant site access, so Surf can activate its content script in the relevant tabs. Surf does not build or retain a browsing-history log.</li>
+</ul>
+<p>This processing happens only in your browser, is used solely to provide the preview and image-inspection features you trigger, and is never transmitted to the extension author or any analytics or advertising third party.</p>
+<h2>Network requests made by Surf</h2>
+<p>Surf only performs network requests on your behalf to show a link preview you triggered:</p>
+<ul>
+<li><strong>Hovered destination URLs</strong>: When you hover an eligible link, Surf fetches that destination HTTPS URL as static HTML first. When static HTML is insufficient for a heavier JavaScript page and permissions are granted, Surf may briefly open and close an inactive background tab to capture a sanitized rendered snapshot.</li>
+<li><strong>Page-referenced resources</strong>: When a preview is displayed, your browser may request the stylesheets, images, fonts, or media referenced by that page directly from the hosts named in the page markup. These are ordinary browser requests made directly to those hosts, not through a Surf server.</li>
+<li><strong>YouTube metadata</strong>: If you hover a YouTube link, Surf may request public video metadata from YouTube's oEmbed endpoint to provide a fallback preview.</li>
+</ul>
+<p>No hovered URLs, page contents, or settings are ever transmitted to any analytics service, third-party aggregator, or extension author server.</p>
+<h2>Local browser storage</h2>
+<p>Surf uses Chrome/Firefox extension storage strictly to persist your own preferences locally:</p>
+<ul>
+<li><strong><code>storage.sync</code></strong>: UI preferences (enabled state, size, delays, Hover/Shift mode, theme, per-site preferences, custom site hostnames, keyboard shortcuts, and image-column width).</li>
+<li><strong><code>storage.local</code></strong> &amp; <strong><code>storage.session</code></strong>: The All-sites preview switch (<code>generalSiteAccessEnabled</code>), one-time UI tip dismissal (<code>shiftNoticeDismissed</code>), in-flight custom site setup state (<code>pendingCustomSite</code>), pending All-sites permission completion state (<code>pendingGeneralSiteAccess</code>), and orphan temporary capture tab IDs cleaned up on browser startup/tab close.</li>
+<li><strong>In-memory cache</strong>: Fetched preview cards are cached transiently in the active tab's memory and cleared when navigating away or closing the tab.</li>
+</ul>
+<h2>Limited Use disclosure</h2>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Surf uses access to browsing activity and website content only to provide or improve its user-facing preview and image-inspection features. It does not use or transfer that data for advertising, profiling, creditworthiness, sale, or any purpose unrelated to those features.</p>
+<h2>Permissions explained</h2>
+<ul>
+<li><strong><code>storage</code></strong>: Saves your preferences.</li>
+<li><strong><code>activeTab</code></strong>: Reads the current tab URL when you open Surf settings so you can toggle Surf on that site.</li>
+<li><strong><code>clipboardWrite</code></strong>: Copies a preview's destination link only when you choose <strong>Copy link</strong>.</li>
+<li><strong>Built-in curated site host matching</strong>: Surf injects its content script at install on the default-enabled providers—Radiopaedia, Wikipedia, and The Radiology Assistant. Other providers and custom hosts are activated after site access is granted.</li>
+<li><strong><code>scripting</code></strong> and <strong><code>https://*/*</code></strong> (optional): <strong>This site</strong> and custom-site additions request only that host's HTTPS origins plus <code>scripting</code>, once. <strong>All sites</strong> requests broad <code>https://*/*</code> plus <code>scripting</code>, once. Before requesting access, Surf shows a short panel stating that it does not collect any data and uses this access only to fetch and display previews when you hover a link, and reuses an existing grant when the setting is toggled again; turning previews off or removing a site never silently revokes it. The site-access keyboard shortcut uses existing access and never opens a permission prompt. All three built-in providers remain available without the optional grant.</li>
+</ul>
+    <footer>Surf is a client-side link-preview browser extension. This page is the public privacy policy for Surf.</footer>
+  </main>
+</body>
+</html>
