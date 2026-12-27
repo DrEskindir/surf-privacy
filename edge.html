@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for Surf, a client-side link-preview browser extension for Microsoft Edge.">
+  <title>Privacy Policy for Surf — Microsoft Edge</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f9fb;
+      --panel: #ffffff;
+      --text: #173042;
+      --muted: #4b6576;
+      --border: #d9e5ec;
+      --accent: #16758a;
+      --code-bg: #eef4f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1820;
+        --panel: #13232e;
+        --text: #e6f0f5;
+        --muted: #a7bcc9;
+        --border: #27404f;
+        --accent: #61c8d8;
+        --code-bg: #1c303c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 2.25rem 2.5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 40, 55, 0.06);
+    }
+    h1 { margin-top: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; line-height: 1.3; color: var(--accent); }
+    p, li { color: var(--text); }
+    strong { color: var(--text); }
+    code { padding: 0.12em 0.35em; border-radius: 4px; background: var(--code-bg); font-size: 0.92em; }
+    a { color: var(--accent); }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.75rem 2rem; }
+      main { padding: 1.25rem 1.25rem 1.5rem; border-radius: 10px; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+<h1>Privacy Policy for Surf — Microsoft Edge</h1>
+<p>Last updated: December 26, 2026</p>
+<p>Surf is a client-side link-preview browser extension for Microsoft Edge. Your browsing activity and preferences stay in Microsoft Edge on your device. Surf has no developer server, analytics, or telemetry.</p>
+<h2>Data collection and telemetry</h2>
+<p>Surf collects <strong>no personal data, analytics, usage metrics, crash reports, or browsing history</strong>, and it does not sell or share user data. Surf operates without any developer server, advertising network, or tracking service.</p>
+<h2>Microsoft Edge Add-ons data disclosures</h2>
+<p>For transparency, Surf's local handling corresponds to these Microsoft Edge Add-ons data categories:</p>
+<ul>
+<li><strong>Website content</strong> — HTML, styles, images, text, and other page content fetched or rendered to build a preview card.</li>
+<li><strong>Web history</strong> — hovered link URLs, destination URLs, and current or open HTTPS tab URLs handled to recognize links and provide previews.</li>
+<li><strong>User activity</strong> — hover, click, keyboard, and other interactions used to trigger, navigate, pin, resize, or close preview cards and image controls.</li>
+</ul>
+<p>All three categories are processed locally in Microsoft Edge only to provide the features you trigger. Surf does not collect, log, sell, or transmit them to the extension author or any analytics, advertising, or data-broker third party.</p>
+<h2>Browsing activity and website content handled on your device</h2>
+<p>To provide previews and image inspection, Surf handles the following data locally in Microsoft Edge:</p>
+<ul>
+<li><strong>Hovered link URLs</strong> and information about the page you are hovering on, so Surf can recognize an eligible link and show its destination.</li>
+<li><strong>Hover, click, and keyboard interactions</strong> used to trigger, navigate, pin, resize, or close preview cards and image controls. These are processed momentarily and are not logged.</li>
+<li><strong>Destination page content</strong> — HTML, styles, images, and text — fetched and processed to build a preview card.</li>
+<li><strong>The active tab URL</strong> when you open the Surf settings popup, so the <strong>This site</strong> control can reflect and toggle the current site.</li>
+<li><strong>Open HTTPS tab URLs</strong> when you grant site access, so Surf can activate its content script in the relevant tabs. Surf does not build or retain a browsing-history log.</li>
+<li><strong>Your Surf preferences and added hostnames</strong> stored through Microsoft Edge extension storage, as described below.</li>
+</ul>
+<p>This processing happens only in Microsoft Edge on your device, is used solely to provide the preview and image-inspection features you trigger, and is never transmitted to the extension author or any analytics or advertising third party.</p>
+<h2>Network requests made by Surf</h2>
+<p>Surf only performs network requests on your behalf to show a link preview or image control you triggered:</p>
+<ul>
+<li><strong>Hovered destination URLs</strong>: When you hover an eligible link, Surf fetches that destination HTTPS URL as static HTML first (without sending cookies on cross-origin static fetches). When static HTML is insufficient for a heavier JavaScript page and permissions are granted, Surf may briefly open and close an inactive background tab to capture a sanitized rendered snapshot. That temporary tab loads using your normal Microsoft Edge profile session and cookies and runs destination scripts solely to produce the snapshot. Surf skips rendered-tab fallback for obvious account-action URLs such as logout, sign-out, unsubscribe, or account-deletion links. Temporary capture tabs are not used for Radiopaedia or YouTube.</li>
+<li><strong>Page-referenced resources</strong>: When a preview is displayed, Microsoft Edge may request the stylesheets, images, fonts, or media referenced by that page directly from the hosts named in the page markup. These are ordinary browser requests made directly to those hosts, not through any developer service.</li>
+<li><strong>YouTube metadata</strong>: If you hover a YouTube link, Surf may request public video metadata from YouTube's oEmbed endpoint to provide a fallback preview. YouTube receives that request.</li>
+<li><strong>Support links</strong>: Surf's optional support controls open Ko-fi only when you choose it, and the Telebirr control displays a bundled local QR image inside the extension popup without contacting Telebirr from Surf. Third-party sites you choose to visit or pay through handle their own data under their own privacy policies.</li>
+</ul>
+<p>No hovered URLs, page contents, or settings are ever transmitted to any analytics service, third-party aggregator, or the extension author.</p>
+<h2>Local browser storage</h2>
+<p>Surf uses Microsoft Edge extension storage strictly to persist your own preferences:</p>
+<ul>
+<li><strong><code>storage.sync</code></strong>: UI preferences (enabled state, size, delays, Hover/Shift mode, theme, per-site preferences, custom site hostnames, keyboard shortcuts, and image-column width). If browser sync is enabled, Microsoft Edge may sync these preferences through your browser account; the Surf developer does not receive them.</li>
+<li><strong><code>storage.local</code></strong> &amp; <strong><code>storage.session</code></strong>: The All-sites preview switch (<code>generalSiteAccessEnabled</code>), in-flight custom site setup state (<code>pendingCustomSite</code>), pending All-sites permission completion state (<code>pendingGeneralSiteAccess</code>), migration compatibility flag (<code>shiftNoticeDismissed</code>), and orphan temporary capture tab IDs cleaned up on startup/tab close. Extension-origin <code>localStorage</code> also holds temporary pending-setup fallback flags (<code>surf-pending-all-sites-activation</code>, <code>surf-pending-custom-site</code>) during browser permission prompts.</li>
+<li><strong>In-memory cache</strong>: Fetched preview cards are cached transiently in the active tab's memory and cleared when navigating away or closing the tab.</li>
+</ul>
+<h2>Limited Use and data-use commitments</h2>
+<p>Surf uses access to browsing activity and website content only to provide or improve its user-facing preview and image-inspection features. It does not use or transfer that data for advertising, profiling, creditworthiness, sale, or any purpose unrelated to those features. Surf does not sell or transfer user data to third parties outside approved use cases, and does not use or transfer user data to determine creditworthiness or for lending purposes. Surf's data practices are intended to comply with the Microsoft Edge Add-ons developer policies and applicable data-protection laws.</p>
+<h2>Permissions explained</h2>
+<ul>
+<li><strong><code>storage</code></strong>: Saves your preferences.</li>
+<li><strong><code>activeTab</code></strong>: Reads the current tab URL when you open Surf settings so you can toggle Surf on that site.</li>
+<li><strong><code>clipboardWrite</code></strong>: Copies a preview's destination link only when you choose <strong>Copy link</strong>.</li>
+<li><strong>Built-in curated site host matching</strong>: Surf injects its content script at install on the default-enabled providers—Radiopaedia, Wikipedia, and The Radiology Assistant. Other providers and custom hosts are activated after site access is granted.</li>
+<li><strong><code>scripting</code></strong> and <strong><code>https://*/*</code></strong> (optional): <strong>This site</strong> and custom-site additions request only that host's HTTPS origins plus <code>scripting</code>, once. <strong>All sites</strong> requests broad <code>https://*/*</code> plus <code>scripting</code>, once. Before requesting access, Surf shows a short panel stating that Surf does not collect personal data and uses this access only to fetch and display previews when you hover a link. The grant also lets Surf run on HTTPS pages, including open tabs, and briefly open an inactive tab to capture a rendered page when needed. Surf reuses an existing grant when the setting is toggled again; turning previews off or removing a site never silently revokes the grant. The site-access keyboard shortcut uses existing access and never opens a permission prompt. All three built-in providers remain available without the optional grant.</li>
+</ul>
+<h2>Contact</h2>
+<p>Questions about this privacy policy or Surf can be sent to <a href="mailto:tauri349@gmail.com">tauri349@gmail.com</a>.</p>
+    <footer>Surf is a client-side link-preview browser extension for Microsoft Edge. This page is the public Microsoft Edge privacy policy for Surf. Questions: <a href="mailto:tauri349@gmail.com">tauri349@gmail.com</a>.</footer>
+  </main>
+</body>
+</html>
